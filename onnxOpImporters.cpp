@@ -4410,8 +4410,8 @@ DEFINE_BUILTIN_OP_IMPORTER(MatMul)
     auto outputTensor = N_CHECK(matmul->getOutput(0));
     if (needSqueezeHead)
     {
-        // After MM we need remove the prepended 1.
-        std::vector<int32_t> axes{0};
+        // The promoted row in [..., 1, N] follows any broadcast batch dimensions.
+        std::vector<int32_t> axes{outputTensor->getDimensions().nbDims - 2};
         outputTensor = squeezeTensor(ctx, *outputTensor, axes);
     }
     if (needSqueezeTail)
